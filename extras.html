@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Additional web technology topics and JavaScript concepts">
+    <meta name="author" content="Research Team">
+    <title>Extras - Web Technology Research Hub</title>
+</head>
+<body>
+    <header>
+        <h1>Extras</h1>
+        <p>Additional Web Technology Topics</p>
+    </header>
+
+    <nav>
+        <h2>Site Navigation</h2>
+        <ul>
+            <li><a href="../index.html">← Back to Welcome Page</a></li>
+            <li><a href="page.html">Home</a></li>
+            <li><a href="history.html">History of the Web & Browsers</a></li>
+            <li><a href="security.html">Security on the Web</a></li>
+            <li><a href="mobile-first.html">Mobile-First Development</a></li>
+            <li><a href="stats.html">Internet Statistics (Middle East & Lebanon)</a></li>
+            <li><a href="css-history.html">History of CSS</a></li>
+            <li><a href="javascript-history.html">History of JavaScript</a></li>
+            <li><a href="extras.html">Extras</a></li>
+            <li><a href="references.html">References</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Additional Web Technology Topics</h2>
+            
+            <p>This section covers various additional topics in web development and programming that complement our main research areas.</p>
+
+            <h3>JavaScript Programming Concepts</h3>
+            <p>JavaScript is a versatile programming language that powers modern web applications. Let's explore some key concepts in detail:</p>
+
+            <h4>What is eval() in JavaScript?</h4>
+            <p>The <code>eval()</code> function is a built-in JavaScript function that evaluates JavaScript code represented as a string. It takes a string as an argument and executes it as JavaScript code in the current scope. This function can be powerful but also dangerous if used improperly.</p>
+            
+            <p><strong>Example of eval() usage:</strong></p>
+            <pre><code>let result = eval("2 + 2"); // Returns 4
+let x = 10;
+let y = 20;
+let sum = eval("x + y"); // Returns 30</code></pre>
+
+            <p><strong>Security concerns with eval():</strong> The eval() function can execute arbitrary code, making it a potential security vulnerability. It can be used to inject malicious code into web applications, which is why it's often blocked by security policies.</p>
+
+            <figure>
+                <img width="400" src="https://miro.medium.com/v2/resize:fit:1200/1*1DdpBkFQd-j_gPfz2BC7Ig.jpeg" alt="JavaScript security concepts and the eval() function in web development">
+                <figcaption>JavaScript security concepts and the eval() function in web development</figcaption>
+            </figure>
+
+            <h4>What Policy Blocks eval()?</h4>
+            <p>Due to security concerns, <code>eval()</code> is often blocked by <strong>Content Security Policy (CSP)</strong>. CSP is a security feature that helps prevent Cross-Site Scripting (XSS) attacks by controlling which resources can be loaded and executed.</p>
+            
+            <p><strong>CSP Example that blocks eval():</strong></p>
+            <pre><code>Content-Security-Policy: script-src 'self'</code></pre>
+            <p>This policy blocks eval() and only allows scripts from the same origin. When CSP is enabled with this directive, any attempt to use eval() will result in a security error.</p>
+
+            <h4>Does JavaScript Support Pre and Post Incrementation?</h4>
+            <p><strong>Yes!</strong> JavaScript supports both pre-increment and post-increment operators, as well as their decrement counterparts. These operators are essential for loop control and mathematical operations.</p>
+            
+            <p><strong>Pre-increment (++variable):</strong></p>
+            <pre><code>let x = 5;
+let y = ++x; // x becomes 6, y becomes 6
+console.log(x, y); // Output: 6 6</code></pre>
+            
+            <p><strong>Post-increment (variable++):</strong></p>
+            <pre><code>let a = 5;
+let b = a++; // b becomes 5, a becomes 6
+console.log(a, b); // Output: 6 5</code></pre>
+
+            <p><strong>Practical use cases:</strong> These operators are commonly used in for loops, array indexing, and mathematical calculations where you need to increment or decrement values efficiently.</p>
+
+            <figure>
+                <img width="400" src="https://pimylifeup.com/wp-content/uploads/2022/06/Arithmetic-Operators-in-JavaScript-Thumbnail-NoWM.png" alt="JavaScript operators, increment/decrement, and programming fundamentals">
+                <figcaption>JavaScript operators, increment/decrement, and programming fundamentals</figcaption>
+            </figure>
+
+            <h4>JavaScript Short-Circuit Evaluation</h4>
+            <p><strong>Yes!</strong> JavaScript supports short-circuit evaluation in logical expressions. This means that when using logical operators (<code>&&</code> and <code>||</code>), JavaScript stops evaluating as soon as the result can be determined.</p>
+            
+            <p><strong>Examples of short-circuiting:</strong></p>
+            <pre><code>// With && - if first is false, second is not evaluated
+let result1 = false && expensiveFunction(); // expensiveFunction() never called
+
+// With || - if first is true, second is not evaluated  
+let result2 = "hello" || expensiveFunction(); // expensiveFunction() never called</code></pre>
+
+            <h4>Handling Variable Arguments in JavaScript</h4>
+            <p>JavaScript functions can accept a variable number of arguments using the <code>arguments</code> object or rest parameters. You don't need to create 1000 separate functions or methods.</p>
+            
+            <p><strong>Using Rest Parameters (ES6+):</strong></p>
+            <pre><code>function processManyArguments(...args) {
+    console.log("Number of arguments:", args.length);
+    return args.reduce((sum, num) => sum + num, 0);
+}
+
+let total = processManyArguments(1, 2, 3, 4, 5, 6, 7, 8, 9, 10); // Returns 55</code></pre>
+
+            <h3>HTML5.2 Features</h3>
+            <p>HTML5.2 is the latest version of the HTML specification, introducing new semantic elements and improved accessibility features. Key additions include the main element, improved form controls, and better support for internationalization.</p>
+
+            <h3>CSS Rules and Specificity</h3>
+            <p>CSS rules consist of selectors and declaration blocks. CSS specificity determines which styles take precedence when multiple rules apply to the same element. The cascade and inheritance principles help maintain consistent styling across web pages.</p>
+
+            <h3>URLs and Non-Latin Characters</h3>
+            <p>Modern web standards support internationalized domain names and URLs containing non-Latin characters through various encoding mechanisms. Non-ASCII characters in URLs are encoded using percent encoding to ensure compatibility across different systems.</p>
+
+            <h3>Web Development Best Practices</h3>
+            <p>Modern web development emphasizes responsive design, accessibility, performance optimization, and security. These practices ensure that websites work well across different devices and provide a good user experience for all users.</p>
+
+            <h2>Summary</h2>
+            <p>These additional topics provide a comprehensive understanding of modern web technologies and programming concepts. Understanding these fundamentals is essential for effective web development and staying current with industry standards.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p><strong>AI Use Disclosure:</strong> This website was created with assistance from artificial intelligence tools for content generation and research organization. All content has been reviewed, fact-checked, and edited to ensure accuracy and originality.</p>
+        <p>&copy; 2025 Web Technology Research Hub.</p>
+        <p><strong>Last updated:</strong> October 2025</p>
+    </footer>
+</body>
+</html>
